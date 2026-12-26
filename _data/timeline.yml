@@ -1,0 +1,28 @@
+# Entries for the "Where I've been" timeline at the top of the CV page.
+# Bar widths are worked out from the dates, so the chart stays to scale.
+# start / end: "YYYY-MM". Leave end blank for something you are still doing.
+# style: yellow, red, blue, black or hatch
+
+- name: Tufts
+  role: B.S. and Wolfe Lab
+  start: "2015-09"
+  end: "2019-05"
+  style: yellow
+
+- name: Broad
+  role: Research associate
+  start: "2019-07"
+  end: "2020-10"
+  style: hatch
+
+- name: Ginkgo Bioworks
+  role: Protein engineer
+  start: "2020-10"
+  end: "2023-07"
+  style: red
+
+- name: UW–Madison
+  role: Ph.D. student
+  start: "2023-09"
+  end:
+  style: blue

@@ -104,8 +104,8 @@
   "certificates": [],
   "publications": [
     {
-      "name": "Computation-guided redesign of promoter specificity of a bacterial {RNA} polymerase",
-      "publisher": "Bioarxiv Preprint",
+      "name": "Computation-guided redesign of promoter specificity of a bacterial RNA polymerase",
+      "publisher": "bioRxiv preprint",
       "releaseDate": "2025-06-07",
       "url": "https://www.biorxiv.org/content/10.1101/2022.11.29.518332v3",
       "summary": "Engineering sigma 70 towards new promoter sequences"
@@ -129,12 +129,7 @@
     {
       "name": "Protein Engineering & Biochemistry",
       "level": "",
-      "keywords": [
-        "NGS Analysis",
-        "FACS / Flow Cytometry",
-        "Protein Design",
-        "Protein Purification"
-      ]
+      "keywords": ["NGS Analysis", "FACS / Flow Cytometry", "Protein Design", "Protein Purification"]
     },
     {
       "name": "Molecular Biology Techniques",
@@ -153,17 +148,7 @@
     {
       "name": "Software & Programming",
       "level": "",
-      "keywords": [
-        "Python",
-        "Bash",
-        "AWS (Infrastructure)",
-        "Pymol",
-        "Rosetta Design",
-        "Schrodinger Maestro",
-        "FlowJo",
-        "SnapGene",
-        "Geneious"
-      ]
+      "keywords": ["Python", "Bash", "AWS (Infrastructure)", "Pymol", "Rosetta Design", "Schrodinger Maestro", "FlowJo", "SnapGene", "Geneious"]
     }
   ],
   "languages": [],

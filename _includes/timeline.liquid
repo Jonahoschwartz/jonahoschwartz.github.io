@@ -1,0 +1,42 @@
+<!-- "Where I've been" timeline. Edit the entries in _data/timeline.yml -->
+<section class="timeline-scale" aria-labelledby="timeline-title">
+  <h2 id="timeline-title" data-toc-skip>Where I've been</h2>
+  <div class="timeline-scroll" tabindex="0" role="group" aria-labelledby="timeline-title">
+    <ol class="timeline-track">
+      {% assign previous_end = null %}
+      {% for item in site.data.timeline %}
+        {% assign start_year = item.start | split: '-' | first %}
+        {% assign start_month = item.start | split: '-' | last %}
+        {% assign start_index = start_year | times: 12 | plus: start_month %}
+        {% if item.end %}
+          {% assign end_year = item.end | split: '-' | first %}
+          {% assign end_month = item.end | split: '-' | last %}
+          {% assign end_label = end_year %}
+          {% assign state = '' %}
+        {% else %}
+          {% assign end_year = site.time | date: '%Y' %}
+          {% assign end_month = site.time | date: '%m' %}
+          {% assign end_label = 'now' %}
+          {% assign state = ' timeline-current' %}
+        {% endif %}
+        {% assign end_index = end_year | times: 12 | plus: end_month %}
+        {% assign months = end_index | minus: start_index | at_least: 1 %}
+        {% if previous_end %}
+          {% assign gap = start_index | minus: previous_end %}
+          {% if gap > 0 %}
+            <li class="timeline-gap" style="flex-grow: {{ gap }}" aria-hidden="true"></li>
+          {% endif %}
+        {% endif %}
+        <li class="timeline-item" style="flex-grow: {{ months }}">
+          <div class="timeline-bar timeline-{{ item.style }}{{ state }}"></div>
+          <div class="timeline-label">
+            <strong>{{ item.name }}</strong>
+            <div>{{ item.role }}</div>
+            <div class="timeline-years">{{ start_year }} to {{ end_label }}</div>
+          </div>
+        </li>
+        {% assign previous_end = end_index %}
+      {% endfor %}
+    </ol>
+  </div>
+</section>

@@ -22,6 +22,24 @@
 
     <!-- Content -->
     <div class="container mt-5" role="main">
+      {% if page.timeline %}
+        <div class="post">
+          <h1 class="post-title">
+            {{ page.title }}
+            {% if page.cv_pdf %}
+              <a
+                href="{% if page.cv_pdf contains '://' %}{{ page.cv_pdf }}{% else %}{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url }}{% endif %}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="float-right"
+                aria-label="CV as a PDF"
+                ><i class="fa-solid fa-file-pdf"></i
+              ></a>
+            {% endif %}
+          </h1>
+          {% include timeline.liquid %}
+        </div>
+      {% endif %}
       {% if page.toc and page.toc.sidebar %}
         {% if page.toc.sidebar == 'right' %}
           <div class="row">
