@@ -2,6 +2,7 @@
 layout: page
 title: projects
 permalink: /projects/
+published: false # remove this line once there are projects to show
 description: Some science and art I work on
 nav: false
 nav_order: 3
