@@ -26,3 +26,22 @@
   start: "2023-09"
   end:
   style: blue
+
+# Internships are drawn as flags on top of the bars, placed at their real dates.
+- name: Repligen
+  kind: internship
+  role: Chromatography Research Intern
+  start: "2016-06"
+  end: "2016-08"
+
+- name: Biogen
+  kind: internship
+  role: Process Biochemistry Intern
+  start: "2018-06"
+  end: "2018-08"
+
+- name: P&G
+  kind: internship
+  role: Synthetic Biology Ph.D. Intern
+  start: "2026-06"
+  end: "2026-08"

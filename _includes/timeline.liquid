@@ -2,41 +2,74 @@
 <section class="timeline-scale" aria-labelledby="timeline-title">
   <h2 id="timeline-title" data-toc-skip>Where I've been</h2>
   <div class="timeline-scroll" tabindex="0" role="group" aria-labelledby="timeline-title">
-    <ol class="timeline-track">
-      {% assign previous_end = null %}
-      {% for item in site.data.timeline %}
-        {% assign start_year = item.start | split: '-' | first %}
-        {% assign start_month = item.start | split: '-' | last %}
-        {% assign start_index = start_year | times: 12 | plus: start_month %}
-        {% if item.end %}
-          {% assign end_year = item.end | split: '-' | first %}
-          {% assign end_month = item.end | split: '-' | last %}
-          {% assign end_label = end_year %}
-          {% assign state = '' %}
-        {% else %}
-          {% assign end_year = site.time | date: '%Y' %}
-          {% assign end_month = site.time | date: '%m' %}
-          {% assign end_label = 'now' %}
-          {% assign state = ' timeline-current' %}
-        {% endif %}
-        {% assign end_index = end_year | times: 12 | plus: end_month %}
-        {% assign months = end_index | minus: start_index | at_least: 1 %}
-        {% if previous_end %}
-          {% assign gap = start_index | minus: previous_end %}
-          {% if gap > 0 %}
-            <li class="timeline-gap" style="flex-grow: {{ gap }}" aria-hidden="true"></li>
+    {% comment %} Work out the full span first, so bars and flags share one scale {% endcomment %}
+    {% assign now_year = site.time | date: '%Y' %}
+    {% assign now_month = site.time | date: '%m' %}
+    {% assign now_index = now_year | times: 12 | plus: now_month %}
+    {% assign first_start = site.data.timeline | map: 'start' | sort | first %}
+    {% assign first_year = first_start | split: '-' | first %}
+    {% assign first_month = first_start | split: '-' | last %}
+    {% assign first_index = first_year | times: 12 | plus: first_month %}
+    {% assign span = now_index | minus: first_index %}
+    {% assign flags = site.data.timeline | where: 'kind', 'internship' %}
+    <div class="timeline-frame">
+      {% if flags.size > 0 %}
+        <ul class="timeline-flags" aria-label="Internships">
+          {% for item in flags %}
+            {% assign start_year = item.start | split: '-' | first %}
+            {% assign start_month = item.start | split: '-' | last %}
+            {% assign end_year = item.end | split: '-' | first %}
+            {% assign end_month = item.end | split: '-' | last %}
+            {% assign offset = start_year | times: 12 | plus: start_month | minus: first_index %}
+            {% assign months = end_year | times: 12 | plus: end_month | minus: first_index | minus: offset | at_least: 1 %}
+            {% assign at = offset | times: 100.0 | divided_by: span | round: 3 %}
+            {% assign long = months | times: 100.0 | divided_by: span | round: 3 %}
+            <li class="timeline-flag{% if at > 85 %} timeline-flag-end{% endif %}" style="--at: {{ at }}%; --long: {{ long }}%">
+              <div class="timeline-flag-label">
+                <strong>{{ item.name }}</strong> {{ start_year }}
+                <div>{{ item.role }}</div>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      <ol class="timeline-track">
+        {% assign previous_end = first_index %}
+        {% for item in site.data.timeline %}
+          {% if item.kind == 'internship' %}{% continue %}{% endif %}
+          {% assign start_year = item.start | split: '-' | first %}
+          {% assign start_month = item.start | split: '-' | last %}
+          {% assign start_index = start_year | times: 12 | plus: start_month %}
+          {% if item.end %}
+            {% assign end_year = item.end | split: '-' | first %}
+            {% assign end_month = item.end | split: '-' | last %}
+            {% assign end_label = end_year %}
+            {% assign state = '' %}
+          {% else %}
+            {% assign end_year = site.time | date: '%Y' %}
+            {% assign end_month = site.time | date: '%m' %}
+            {% assign end_label = 'now' %}
+            {% assign state = ' timeline-current' %}
           {% endif %}
-        {% endif %}
-        <li class="timeline-item" style="flex-grow: {{ months }}">
-          <div class="timeline-bar timeline-{{ item.style }}{{ state }}"></div>
-          <div class="timeline-label">
-            <strong>{{ item.name }}</strong>
-            <div>{{ item.role }}</div>
-            <div class="timeline-years">{{ start_year }} to {{ end_label }}</div>
-          </div>
-        </li>
-        {% assign previous_end = end_index %}
-      {% endfor %}
-    </ol>
+          {% assign end_index = end_year | times: 12 | plus: end_month %}
+          {% assign months = end_index | minus: start_index | at_least: 1 %}
+          {% if previous_end %}
+            {% assign gap = start_index | minus: previous_end %}
+            {% if gap > 0 %}
+              <li class="timeline-gap" style="flex-grow: {{ gap }}" aria-hidden="true"></li>
+            {% endif %}
+          {% endif %}
+          <li class="timeline-item" style="flex-grow: {{ months }}">
+            <div class="timeline-bar timeline-{{ item.style }}{{ state }}"></div>
+            <div class="timeline-label">
+              <strong>{{ item.name }}</strong>
+              <div>{{ item.role }}</div>
+              <div class="timeline-years">{{ start_year }} to {{ end_label }}</div>
+            </div>
+          </li>
+          {% assign previous_end = end_index %}
+        {% endfor %}
+      </ol>
+    </div>
   </div>
 </section>
