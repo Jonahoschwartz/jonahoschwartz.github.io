@@ -16,6 +16,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/publications/";
           },
+        },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
         },{id: "nav-cv",
           title: "cv",
           description: "",
@@ -23,7 +30,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{
+        },{id: "post-ligand-context-is-all-some-of-what-you-need",
+      
+        title: "Ligand Context is All Some of What You Need",
+      
+      description: "Improving conformational biasing",
+      section: "Posts",
+      handler: () => {
+        
+          window.location.href = "/blog/2026/conformational-biasing-needs-the-ligand/";
+        
+      },
+    },{
         id: 'social-email',
         title: 'email',
         section: 'Socials',
