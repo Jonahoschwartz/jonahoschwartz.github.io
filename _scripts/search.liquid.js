@@ -54,7 +54,7 @@ ninja.data = [
   {%- endfor -%}
   {%- for post in site.posts -%}
     {
-      {%- assign title = post.title | escape | strip -%}
+      {%- assign title = post.title | strip_html | escape | strip -%}
       id: "post-{{ title | slugify }}",
       {% if post.redirect == blank %}
         title: "{{ title | truncatewords: 13 }}",

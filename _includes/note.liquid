@@ -1,0 +1,12 @@
+{% comment %}
+  A yellow note. Use it in a post like this:
+
+    {% raw %}{% include note.liquid content="Something worth pulling out of the main text." %}{% endraw %}
+
+  The content takes markdown, so **bold** and [links](https://example.com) work.
+  Add label="Aside" to change the word in the corner.
+{% endcomment %}
+<aside class="note">
+  <p class="note-label">{{ include.label | default: 'Note' }}</p>
+  <div class="note-body">{{ include.content | markdownify }}</div>
+</aside>

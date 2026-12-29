@@ -167,21 +167,22 @@ input:focus-visible,
     font-weight: 400;
   }
 
-  // Each page gets its own color when it is selected
+  // Selected page colors. The nav-* classes come from _includes/header.liquid.
   .nav-item.active > .nav-link {
     font-weight: 400;
     color: #ffffff;
     background-color: $draft-red;
   }
 
-  .nav-item.active:nth-child(3n + 2) > .nav-link {
+  .nav-item.nav-publications.active > .nav-link {
     color: $draft-ink;
     background-color: $draft-yellow;
   }
 
-  .nav-item.active:nth-child(3n + 3) > .nav-link {
-    color: #ffffff;
-    background-color: $draft-blue;
+  // ink, so it reads black on white and inverts in dark mode
+  .nav-item.nav-cv.active > .nav-link {
+    color: var(--global-bg-color);
+    background-color: var(--draft-ink);
   }
 
   #search-toggle,
@@ -297,20 +298,32 @@ footer.sticky-bottom {
 
 .profile {
   position: relative;
-  padding: 0 0 18px 18px;
+  padding: 18px;
 
-  &::before {
+  // two blocks behind the photo, pushed to opposite corners
+  &::before,
+  &::after {
     content: "";
     position: absolute;
-    bottom: 0;
-    left: 0;
     width: 62%;
     height: 46%;
+  }
+
+  &::before {
+    bottom: 0;
+    left: 0;
     background-color: $draft-yellow;
+  }
+
+  &::after {
+    top: 0;
+    right: 0;
+    background-color: $draft-blue;
   }
 
   figure {
     position: relative;
+    z-index: 1; // keeps the photo above both blocks
     margin: 0;
   }
 
@@ -545,6 +558,283 @@ footer.sticky-bottom {
       flex: none;
       width: 100%;
     }
+  }
+}
+
+// Blog: the name of the blog, in highlighter
+
+// Josefin Sans: a geometric 1920s face, used only for the blog's name.
+// Self-hosted. Licensed under the SIL Open Font License; the license sits beside
+// the font file at assets/fonts/josefin-sans-OFL.txt and must stay with it.
+@font-face {
+  font-family: "Josefin Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/josefin-sans-700.woff2") format("woff2");
+}
+
+.blog-title {
+  @include marker;
+  padding-right: 10px;
+  font-family:
+    "Josefin Sans",
+    #{$draft-font};
+  font-size: clamp(2.75rem, 10vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+// Blog: the list of posts, drawn like a drawing index
+
+.post-description {
+  margin-top: 0.4rem;
+  color: var(--global-text-color);
+  font-size: 1.125rem;
+}
+
+.post-list {
+  margin: 2.25rem 0 0;
+  border-top: 2px solid var(--draft-ink);
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--draft-ink);
+
+    .post-meta {
+      flex: 0 0 150px;
+      order: -1;
+      padding-bottom: 2px;
+      border-bottom: 3px solid $draft-red;
+      color: var(--global-text-color);
+      font-size: 1rem;
+      align-self: flex-start;
+    }
+
+    .post-title-link,
+    .post-blurb,
+    .post-tags {
+      flex: 1 1 320px;
+      min-width: 0;
+      margin: 0;
+    }
+
+    .post-title-link {
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1.25;
+
+      a {
+        color: var(--global-text-color);
+        text-decoration: none;
+
+        &:hover {
+          background-image: linear-gradient(transparent 60%, #{$draft-yellow} 60%);
+        }
+      }
+    }
+
+    .post-blurb {
+      flex-basis: 100%;
+      margin-left: 174px;
+      font-size: 1.0625rem;
+    }
+
+    .post-tags {
+      flex-basis: 100%;
+      margin-left: 174px;
+      padding: 0.35rem 0 0;
+      font-size: 1rem;
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .post-list li {
+    .post-meta {
+      flex-basis: 100%;
+    }
+
+    .post-blurb,
+    .post-tags {
+      margin-left: 0;
+    }
+  }
+}
+
+// Blog: a single post
+
+.post .post-meta {
+  width: fit-content;
+  margin-top: 0.4rem;
+  padding-bottom: 2px;
+  border-bottom: 3px solid $draft-red;
+  color: var(--global-text-color);
+  font-size: 1rem;
+}
+
+.post .post-tags {
+  padding: 0.75rem 0 1.5rem;
+  font-size: 1rem;
+
+  a {
+    color: var(--global-text-color);
+    text-decoration: none;
+    border-bottom: 2px solid var(--draft-line);
+
+    &:hover {
+      color: var(--global-hover-color);
+    }
+  }
+}
+
+.post-content {
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1.5px solid var(--draft-ink);
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background-color: #ffffff; // figures are drawn on white paper
+  }
+
+  figure {
+    margin: 2rem 0 0;
+  }
+
+  .caption {
+    margin: 0.65rem 0 2rem;
+    padding-left: 12px;
+    border-left: 3px solid $draft-yellow;
+    color: var(--global-text-color);
+    font-size: 1rem;
+    text-align: left;
+  }
+
+  blockquote {
+    border-left: 3px solid $draft-red;
+    color: var(--global-text-color);
+  }
+
+  h2,
+  h3 {
+    @include marker;
+    margin-top: 2.25rem;
+    font-weight: 500;
+  }
+}
+
+// Yellow notes, pinned to the page like an annotation on a drawing
+
+// the theme colors p, div, li and span directly, so name them here too
+.note,
+.note p,
+.note div,
+.note li,
+.note span,
+.note strong,
+.note em,
+.note h1,
+.note h2,
+.note h3,
+.note h4,
+.note h5,
+.note h6 {
+  color: #111111; // stays black on yellow in both themes
+}
+
+.note {
+  margin: 2rem 0;
+  padding: 16px 20px 18px;
+  border: 2px solid #111111;
+  background-color: $draft-yellow;
+}
+
+.note-label {
+  margin: 0 0 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.note-body {
+  font-size: 1.0625rem;
+  line-height: 1.45;
+
+  > p {
+    margin: 0;
+  }
+
+  > p + p {
+    margin-top: 0.75rem;
+  }
+
+  a {
+    color: #111111;
+    text-decoration-color: #111111;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: #111111;
+      background-color: #ffffff;
+    }
+  }
+
+  code {
+    background-color: rgba(255, 255, 255, 0.55);
+    color: #111111;
+  }
+}
+
+// Blog: year, tag and category pages
+
+.header-bar {
+  padding: 0 0 1.5rem;
+  border-bottom: 2px solid var(--draft-ink);
+  text-align: left;
+
+  h1 {
+    color: var(--global-text-color);
+    font-size: 3.25rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+}
+
+.tag-category-list {
+  border-bottom: 1px solid var(--draft-ink);
+  text-align: left;
+
+  ul p,
+  ul li {
+    color: var(--global-text-color);
+  }
+}
+
+.pagination {
+  margin-top: 2rem;
+
+  .page-item .page-link {
+    border: 1.5px solid var(--draft-ink);
+    border-radius: 0;
+    color: var(--global-text-color);
+    background-color: var(--global-bg-color);
+
+    &:hover {
+      color: var(--global-hover-color);
+    }
+  }
+
+  .page-item.active .page-link {
+    color: #ffffff;
+    background-color: $draft-red;
   }
 }
 
